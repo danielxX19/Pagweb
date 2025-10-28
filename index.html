@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Tu Tienda de Zapatillas</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1173d4",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101922",
+                        "card-light": "#ffffff",
+                        "card-dark": "#182431",
+                        "text-light": "#0d141b",
+                        "text-dark": "#f0f4f8",
+                        "text-secondary-light": "#4c739a",
+                        "text-secondary-dark": "#a0b3c6",
+                        "border-light": "#e7edf3",
+                        "border-dark": "#2a3b4c"
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings:
+                'FILL' 0,
+                'wght' 400,
+                'GRAD' 0,
+                'opsz' 24
+        }
+    </style>
+</head>
+
+<body class="bg-background-light dark:bg-background-dark font-display text-text-light dark:text-text-dark">
+    <div class="relative flex h-auto min-h-screen w-full flex-col">
+        <header
+            class="sticky top-0 z-40 w-full border-b border-border-light dark:border-border-dark bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-sm">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex items-center justify-between h-16">
+                    <div class="flex items-center gap-8">
+                        <div class="flex items-center gap-2 text-text-light dark:text-text-dark">
+                            <span class="material-symbols-outlined text-primary text-3xl">footprint</span>
+                            <h1 class="text-xl font-bold leading-tight tracking-[-0.015em]">SoleScape</h1>
+                        </div>
+                    </div>
+                    <div class="flex flex-1 justify-center px-8">
+                        <div class="w-full max-w-lg">
+                            <label class="relative flex flex-col w-full">
+                                <div class="flex w-full flex-1 items-stretch rounded-lg h-10">
+                                    <div
+                                        class="text-text-secondary-light dark:text-text-secondary-dark flex bg-[#e7edf3] dark:bg-card-dark items-center justify-center pl-3.5 rounded-l-lg">
+                                        <span class="material-symbols-outlined !text-xl">search</span>
+                                    </div>
+                                    <input
+                                        class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-r-lg text-text-light dark:text-text-dark focus:outline-0 focus:ring-2 focus:ring-primary/50 border-none bg-[#e7edf3] dark:bg-card-dark h-full placeholder:text-text-secondary-light dark:placeholder:text-text-secondary-dark px-4 text-sm font-normal"
+                                        placeholder="Buscar por marca, modelo, talla..." />
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <nav class="hidden md:flex items-center gap-6">
+                            <a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors"
+                                href="#">Novedades</a>
+                            <a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors"
+                                href="#">Hombre</a>
+                            <a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors"
+                                href="#">Mujer</a>
+                            <a class="text-sm font-medium hover:text-primary dark:hover:text-primary transition-colors"
+                                href="#">Marcas</a>
+                        </nav>
+                        <div class="hidden md:flex items-center gap-2 ml-4">
+                            <button
+                                class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-[#e7edf3] dark:bg-card-dark text-text-light dark:text-text-dark hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors">
+                                <span class="material-symbols-outlined !text-xl">person</span>
+                            </button>
+                            <button
+                                class="flex cursor-pointer items-center justify-center overflow-hidden rounded-lg h-9 w-9 bg-[#e7edf3] dark:bg-card-dark text-text-light dark:text-text-dark hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors">
+                                <span class="material-symbols-outlined !text-xl">shopping_bag</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <aside class="w-full lg:w-1/4 xl:w-1/5 flex-shrink-0">
+                    <div class="sticky top-24">
+                        <div
+                            class="flex h-full flex-col justify-between bg-card-light dark:bg-card-dark p-4 rounded-xl border border-border-light dark:border-border-dark shadow-sm">
+                            <div class="flex flex-col gap-4">
+                                <div class="flex items-center gap-3">
+                                    <span class="material-symbols-outlined text-primary text-2xl">filter_list</span>
+                                    <div class="flex flex-col">
+                                        <h2 class="text-base font-bold">Filtros</h2>
+                                        <p
+                                            class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-normal">
+                                            Refina tu búsqueda</p>
+                                    </div>
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <div class="flex flex-col -mx-4">
+                                        <details
+                                            class="flex flex-col border-t border-border-light dark:border-border-dark group"
+                                            open="">
+                                            <summary
+                                                class="flex cursor-pointer items-center justify-between gap-6 py-3 px-4">
+                                                <p class="text-sm font-medium">Marcas</p>
+                                                <span
+                                                    class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                                            </summary>
+                                            <div class="px-4 pb-2">
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Nike</p>
+                                                </label>
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Adidas</p>
+                                                </label>
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Puma</p>
+                                                </label>
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Reebok</p>
+                                                </label>
+                                            </div>
+                                        </details>
+                                        <details
+                                            class="flex flex-col border-t border-border-light dark:border-border-dark group">
+                                            <summary
+                                                class="flex cursor-pointer items-center justify-between gap-6 py-3 px-4">
+                                                <p class="text-sm font-medium">Tipo de Zapatilla</p>
+                                                <span
+                                                    class="material-symbols-outlined group-open:rotate-180 transition-transform">expand_more</span>
+                                            </summary>
+                                            <div class="px-4 pb-2">
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Correr</p>
+                                                </label>
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Casual</p>
+                                                </label>
+                                                <label class="flex gap-x-3 py-1.5 flex-row cursor-pointer">
+                                                    <input
+                                                        class="h-5 w-5 rounded border-gray-300 dark:border-gray-600 bg-transparent text-primary checked:bg-primary checked:border-primary focus:ring-0 focus:ring-offset-0"
+                                                        type="checkbox" />
+                                                    <p class="text-sm font-normal">Baloncesto</p>
+                                                </label>
+                                            </div>
+                                        </details>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col gap-4 mt-6">
+                                <button
+                                    class="flex w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 active:bg-blue-800 transition-colors">
+                                    <span class="truncate">Limpiar Filtros</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                <section class="w-full lg:w-3/4 xl:w-4/5">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold leading-tight tracking-[-0.015em]">Novedades</h2>
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Ordenar
+                                por:</span>
+                            <select
+                                class="form-select text-sm rounded-lg border-border-light dark:border-border-dark bg-card-light dark:bg-card-dark focus:ring-primary focus:border-primary">
+                                <option>Recomendados</option>
+                                <option>Precio: bajo a alto</option>
+                                <option>Precio: alto a bajo</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4 cursor-pointer">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Nike Air Max 90 in white, red and grey"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBBpijnhZrYUZPiE6PUBR7uZSR5LTYXE0YbRZva7LwyPk8CaIET31Zx2J8NXuapR8P2QZ8KMFFsEqmT1tu-DgU1EfoXn2c2IDaI1iUBXgFedfonfo9rGi-nk66njlmky0_uhtmvxkkuql0FjZ2FrqNLPfDXjUDmBBq3WZefPD20gmUX9x43kxSrJvnh8sEibLYjPIFp1U43A86EbamQqWxFLRt_1HhNpxnl_FgVaiUz7RUQAefv1-qtcd9AS9GHBTlTxYxfq-BbUA5E");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/20 flex items-center justify-center rounded-lg m-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div
+                                        class="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-sm">
+                                        <span class="material-symbols-outlined">360</span>
+                                        <span class="text-sm font-semibold">Girar para ver</span>
+                                    </div>
+                                </div>
+                                <div class="absolute top-3 left-3">
+                                    <span class="bg-primary text-white text-xs font-bold px-2.5 py-1 rounded-full">Más
+                                        Vendido</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Nike</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">Air Max 90</h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400">star</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(123)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$120.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors active:bg-blue-800 active:ring-2 active:ring-blue-800/50">Contactar
+                                    para Comprar</button>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Adidas Ultraboost in black and white"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAU7Fe1TM82A_cGAkDtJsxZYZS5efCVLFpT6D1FD0sEzS0TwFcBSilm6cyguq9ACwqkRfEy9zJ7jBjJ0wwRqJgdPWlcuVsCwHcSexUau_mMBjdAQMa_XIAe1GHFcA7wPx5iT2dv6rhOaLq8PdLavpqMssdTkw9l8HUHu_qMf37buiS--mQNN0j5gkm8fWCfTIFqSo6lJowhTH-8Kh9MHIebmcKeYJTI8vIJ0vhOWlVWczG3kgeqBaxd5FdUEOjXSOK8Hp6sgnPgIIXO");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/50 flex items-center justify-center rounded-lg m-4">
+                                    <span
+                                        class="text-white text-lg font-bold border-2 border-white rounded-md px-4 py-2 transform -rotate-12">AGOTADO</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Adidas</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">Ultraboost 21
+                                </h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(250)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$180.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-gray-300 dark:bg-gray-700 text-gray-500 dark:text-gray-400 text-sm font-bold tracking-wide cursor-not-allowed"
+                                    disabled="">Agotado</button>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4 cursor-pointer">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Puma RS-X in a multicolor pattern"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBXwN1U65keh2Q_IJCN63cGMxSNi68W6OOEZd-EbvL5_doiW2KvCoCpXxc2F3Q8vkUgegH1ICZeTHxa6rQNtz4eTV1qj6QoWxCmGj5UXmNm_pRX2wQVxPUrpCLV-xJMYsguKgLFd2sXLkSxBxSTXZ1DPTTegEcNLpNd3wKKvh5Bc8qpSZHakDrojnYNVenDTKcpDAUESi7qXWTbi2_xDUTViNXDWHg8V2S2tE3DxI3f7FnJHkWvLqCp2ygSQKPFoWCWJg6GEZqPvDvJ");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/20 flex items-center justify-center rounded-lg m-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div
+                                        class="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-sm">
+                                        <span class="material-symbols-outlined">360</span>
+                                        <span class="text-sm font-semibold">Girar para ver</span>
+                                    </div>
+                                </div>
+                                <div class="absolute top-3 left-3">
+                                    <span
+                                        class="bg-green-500 text-white text-xs font-bold px-2.5 py-1 rounded-full">Destacado</span>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Puma</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">RS-X³ Puzzle
+                                </h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400">star_half</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(98)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$110.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors active:bg-blue-800 active:ring-2 active:ring-blue-800/50">Contactar
+                                    para Comprar</button>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4 cursor-pointer">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Reebok Classic Leather shoes in white"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCU4IrkVP1e7Bq-ZfAxIDjgeeQUm4hefrvZGdy_Mou7ekOJR6pj1Vo-uDVYVFiYrMi8_u6M2vwhkG5u6b6RVEVxOuPaI2uMjSoi7qMWbPt0fanR-1-4OtdB6oalJwb6-M78NfD05uLAVJfnsgvvwDZuoMJzCOKzGJeU3CPfSp-pfnu8P80JQZnT53-4SbEasL6P9N_uqB-JQLjTnCHRrZ3g2EGBBxa_VzDb2f1Mkzd9pBH-5JGB8X2El1B9aqmWeJstuuzZS1gmYNpW");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/20 flex items-center justify-center rounded-lg m-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div
+                                        class="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-sm">
+                                        <span class="material-symbols-outlined">360</span>
+                                        <span class="text-sm font-semibold">Girar para ver</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Reebok</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">Classic Leather
+                                </h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400">star</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(150)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$75.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors active:bg-blue-800 active:ring-2 active:ring-blue-800/50">Contactar
+                                    para Comprar</button>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4 cursor-pointer">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Nike Air Force 1 in all white"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZpad3uAx_C7naXp1nfTMnpuVhIceJKUlGIO8LR8hPwoUTb6Pq-KQTqvO3H1Gj9aU8H8UoPjs9YbT4bA_ZC30rxQPN4m335i-ojRV-TG3-VBMLZOMvJCLuYCz-Q0D9_gaF2VRhN3fSMW2ToPDraV5seHGM51D1Ql7E2870aj0WK1ao5TfxkF__OqxRgIHf24daTxdz-T3_MEAraTIbmxf3Z8OcQlgsbJ9rebTfhVlYiuV16Y_Qy9ulQenn819QnPlxZZAia5ZF7n5x");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/20 flex items-center justify-center rounded-lg m-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div
+                                        class="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-sm">
+                                        <span class="material-symbols-outlined">360</span>
+                                        <span class="text-sm font-semibold">Girar para ver</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Nike</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">Air Force 1 '07
+                                </h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(540)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$100.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors active:bg-blue-800 active:ring-2 active:ring-blue-800/50">Contactar
+                                    para Comprar</button>
+                            </div>
+                        </div>
+                        <div
+                            class="group relative flex flex-col overflow-hidden rounded-xl bg-card-light dark:bg-card-dark border border-border-light dark:border-border-dark shadow-sm transition-all hover:shadow-lg hover:-translate-y-1">
+                            <div class="relative bg-background-light dark:bg-background-dark p-4 cursor-pointer">
+                                <div class="bg-center bg-no-repeat aspect-square w-full bg-cover rounded-lg"
+                                    data-alt="Converse Chuck Taylor in classic black"
+                                    style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDedlNFP53HJVZNXOiULu-lBoHiwbjYsfNziN0OWgkSbwaFZ8qnHhIqRXkEqWOKyqZ_p_DlJEZYSTuSfxU2epPl5nLr-mU41I2PSTyBslKs9L-yUXgcadrp7VDXXqmXl3HxRtsMvdv54Wmh-YS0T8TiEEO2H4xkmWtQPT1iDNyKkiOxTDeG75cp9iEmzjcTPTJ9tH2qyCj9liueF9lcf4L2E4ThNejKFewyNBPsJ8j0_TAXy6MuPDXfxi5sHl8GFKly-Ewaw3oUDIdk");'>
+                                </div>
+                                <div
+                                    class="absolute inset-0 bg-black/20 flex items-center justify-center rounded-lg m-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                    <div
+                                        class="flex items-center gap-2 bg-black/60 text-white px-4 py-2 rounded-full backdrop-blur-sm">
+                                        <span class="material-symbols-outlined">360</span>
+                                        <span class="text-sm font-semibold">Girar para ver</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col p-4 flex-grow">
+                                <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Converse</p>
+                                <h3 class="text-base font-bold text-text-light dark:text-text-dark mt-1">Chuck Taylor
+                                    All Star</h3>
+                                <div class="flex items-center mt-2 gap-1">
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400"
+                                        style="font-variation-settings: 'FILL' 1;">star</span>
+                                    <span class="material-symbols-outlined !text-base text-amber-400">star_half</span>
+                                    <span
+                                        class="text-xs text-text-secondary-light dark:text-text-secondary-dark ml-1">(312)</span>
+                                </div>
+                                <p class="text-xl font-extrabold mt-4">$60.00</p>
+                                <button
+                                    class="mt-4 w-full flex items-center justify-center rounded-lg h-10 px-4 bg-primary text-white text-sm font-bold tracking-wide hover:bg-primary/90 transition-colors active:bg-blue-800 active:ring-2 active:ring-blue-800/50">Contactar
+                                    para Comprar</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+        <footer class="bg-card-light dark:bg-card-dark border-t border-border-light dark:border-border-dark mt-12">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">© 2024 SoleScape. Todos
+                        los derechos reservados.</p>
+                    <div class="flex gap-4 mt-4 md:mt-0">
+                        <a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary"
+                            href="#">Sobre Nosotros</a>
+                        <a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary"
+                            href="#">Envíos</a>
+                        <a class="text-text-secondary-light dark:text-text-secondary-dark hover:text-primary dark:hover:text-primary"
+                            href="#">FAQs</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+            <div
+                class="bg-card-light dark:bg-card-dark rounded-xl w-full max-w-4xl max-h-[90vh] flex flex-col shadow-2xl relative animate-in fade-in zoom-in-95 duration-300">
+                <button
+                    class="absolute top-3 right-3 flex items-center justify-center w-8 h-8 rounded-full bg-background-light/80 dark:bg-background-dark/80 hover:bg-border-light dark:hover:bg-border-dark transition-colors z-10">
+                    <span class="material-symbols-outlined !text-xl text-text-light dark:text-text-dark">close</span>
+                </button>
+                <div class="p-4 sm:p-6 text-center">
+                    <h2 class="text-lg font-bold">Vista 360° - Nike Air Max 90</h2>
+                </div>
+                <div class="flex-grow flex items-center justify-center cursor-grab active:cursor-grabbing px-4 sm:px-8">
+                    <img alt="Nike Air Max 90 360 view" class="max-w-full max-h-[50vh] object-contain select-none"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBBpijnhZrYUZPiE6PUBR7uZSR5LTYXE0YbRZva7LwyPk8CaIET31Zx2J8NXuapR8P2QZ8KMFFsEqmT1tu-DgU1EfoXn2c2IDaI1iUBXgFedfonfo9rGi-nk66njlmky0_uhtmvxkkuql0FjZ2FrqNLPfDXjUDmBBq3WZefPD20gmUX9x43kxSrJvnh8sEibLYjPIFp1U43A86EbamQqWxFLRt_1HhNpxnl_FgVaiUz7RUQAefv1-qtcd9AS9GHBTlTxYxfq-BbUA5E" />
+                </div>
+                <div
+                    class="p-4 sm:p-6 flex flex-col items-center gap-4 border-t border-border-light dark:border-border-dark">
+                    <p class="text-sm text-text-secondary-light dark:text-text-secondary-dark">Arrastra para girar o usa
+                        los controles</p>
+                    <div class="flex items-center gap-4 w-full max-w-sm">
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-background-dark hover:bg-border-light dark:hover:bg-border-dark transition-colors border border-border-light dark:border-border-dark">
+                            <span class="material-symbols-outlined">arrow_back</span>
+                        </button>
+                        <input
+                            class="w-full h-2 bg-border-light dark:bg-border-dark rounded-lg appearance-none cursor-pointer [&amp;::-webkit-slider-thumb]:appearance-none [&amp;::-webkit-slider-thumb]:w-4 [&amp;::-webkit-slider-thumb]:h-4 [&amp;::-webkit-slider-thumb]:bg-primary [&amp;::-webkit-slider-thumb]:rounded-full [&amp;::-moz-range-thumb]:w-4 [&amp;::-moz-range-thumb]:h-4 [&amp;::-moz-range-thumb]:bg-primary [&amp;::-moz-range-thumb]:rounded-full"
+                            max="100" min="0" type="range" value="0" />
+                        <button
+                            class="flex items-center justify-center w-10 h-10 rounded-full bg-background-light dark:bg-background-dark hover:bg-border-light dark:hover:bg-border-dark transition-colors border border-border-light dark:border-border-dark">
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
